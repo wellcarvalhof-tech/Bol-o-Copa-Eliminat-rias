@@ -320,13 +320,13 @@ const ADMIN_PASS="copa2026";
 // ── FASES ─────────────────────────────────────────────────────────────────────
 const PHASES={
   R16:  {label:"16 Avos",  lock:new Date("2026-06-28T16:00:00-03:00")}, // 28/Jun 16h
-  R8:   {label:"Oitavas",  lock:new Date("2026-07-04T17:00:00-03:00")}, // 4/Jul 17h
+  R8:   {label:"Oitavas",  lock:new Date("2026-07-04T14:00:00-03:00")}, // 4/Jul 17h
   QF:   {label:"Quartas",  lock:new Date("2026-07-09T17:00:00-03:00")}, // 9/Jul 17h
   SF:   {label:"Semifinal",lock:new Date("2026-07-14T16:00:00-03:00")}, // 14/Jul 16h
   "3RD":{label:"3º Lugar", lock:new Date("2026-07-18T17:00:00-03:00")}, // 18/Jul 17h
   FINAL:{label:"Final",    lock:new Date("2026-07-19T16:00:00-03:00")}, // 19/Jul 16h
 };
-const PODIO_LOCK=new Date("2026-07-04T17:00:00-03:00"); // trava no início das oitavas — 4/Jul 17h
+const PODIO_LOCK=new Date("2026-07-04T14:00:00-03:00"); // trava no início das oitavas — 4/Jul 14h // trava no início das oitavas — 4/Jul 17h
 
 // ── CHAVEAMENTO ───────────────────────────────────────────────────────────────
 // Estrutura: cada jogo tem feeders (quais jogos alimentam este confronto)
@@ -354,24 +354,24 @@ let MATCHES = [
   {id:"R16_15",phase:"R16",date:"02/Jul",time:"00h",  home:"Suíça",           away:"Argélia",       next:"R8_08",slot:"home"},
   {id:"R16_16",phase:"R16",date:"02/Jul",time:"20h",  home:"Colômbia",        away:"Gana",          next:"R8_08",slot:"away"},
   // OITAVAS (4-7/Jul) — alimentam as QUARTAS (QF)
-  {id:"R8_01",phase:"R8",date:"04/Jul",time:"17h",home:"",away:"",next:"QF_01",slot:"home"},
-  {id:"R8_02",phase:"R8",date:"04/Jul",time:"21h",home:"",away:"",next:"QF_01",slot:"away"},
+  {id:"R8_01",phase:"R8",date:"04/Jul",time:"14h",home:"",away:"",next:"QF_01",slot:"home"},
+  {id:"R8_02",phase:"R8",date:"04/Jul",time:"18h",home:"",away:"",next:"QF_01",slot:"away"},
   {id:"R8_03",phase:"R8",date:"05/Jul",time:"17h",home:"",away:"",next:"QF_02",slot:"home"},
   {id:"R8_04",phase:"R8",date:"05/Jul",time:"21h",home:"",away:"",next:"QF_02",slot:"away"},
-  {id:"R8_05",phase:"R8",date:"06/Jul",time:"17h",home:"",away:"",next:"QF_03",slot:"home"},
+  {id:"R8_05",phase:"R8",date:"06/Jul",time:"16h",home:"",away:"",next:"QF_03",slot:"home"},
   {id:"R8_06",phase:"R8",date:"06/Jul",time:"21h",home:"",away:"",next:"QF_03",slot:"away"},
-  {id:"R8_07",phase:"R8",date:"07/Jul",time:"17h",home:"",away:"",next:"QF_04",slot:"home"},
-  {id:"R8_08",phase:"R8",date:"07/Jul",time:"21h",home:"",away:"",next:"QF_04",slot:"away"},
+  {id:"R8_07",phase:"R8",date:"07/Jul",time:"13h",home:"",away:"",next:"QF_04",slot:"home"},
+  {id:"R8_08",phase:"R8",date:"07/Jul",time:"17h",home:"",away:"",next:"QF_04",slot:"away"},
   // QUARTAS (9-11/Jul) — 4 jogos alimentam as SEMIS
   {id:"QF_01",phase:"QF",date:"09/Jul",time:"17h",home:"",away:"",next:"SF_01",slot:"home"},
-  {id:"QF_02",phase:"QF",date:"09/Jul",time:"21h",home:"",away:"",next:"SF_01",slot:"away"},
-  {id:"QF_03",phase:"QF",date:"10/Jul",time:"17h",home:"",away:"",next:"SF_02",slot:"home"},
-  {id:"QF_04",phase:"QF",date:"11/Jul",time:"18h",home:"",away:"",next:"SF_02",slot:"away"},
+  {id:"QF_02",phase:"QF",date:"10/Jul",time:"16h",home:"",away:"",next:"SF_01",slot:"away"},
+  {id:"QF_03",phase:"QF",date:"11/Jul",time:"18h",home:"",away:"",next:"SF_02",slot:"home"},
+  {id:"QF_04",phase:"QF",date:"11/Jul",time:"22h",home:"",away:"",next:"SF_02",slot:"away"},
   // SEMIFINAL (14-15/Jul) — 2 jogos
   {id:"SF_01",phase:"SF",date:"14/Jul",time:"16h",home:"",away:"",next:"FINAL_01",slot:"home"},
   {id:"SF_02",phase:"SF",date:"15/Jul",time:"16h",home:"",away:"",next:"FINAL_01",slot:"away"},
   // 3º LUGAR (18/Jul) — perdedores das semis
-  {id:"3RD_01",phase:"3RD",date:"18/Jul",time:"17h",home:"",away:""},
+  {id:"3RD_01",phase:"3RD",date:"18/Jul",time:"18h",home:"",away:""},
   // FINAL (19/Jul)
   {id:"FINAL_01",phase:"FINAL",date:"19/Jul",time:"16h",home:"",away:""},
 ];
