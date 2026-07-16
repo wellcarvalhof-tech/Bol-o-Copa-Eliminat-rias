@@ -517,7 +517,16 @@ function propagateQualifiers(){
     const res=S.results[m.id];
     if(res?.qualifier&&m.next){
       const next=MATCHES.find(x=>x.id===m.next);
-      if(next&&!next[m.slot]) next[m.slot]=res.qualifier;
+      if(next) next[m.slot]=res.qualifier;
+    }
+    // Propaga perdedor das semis para o 3º lugar
+    if(m.phase==="SF"&&res?.qualifier&&m.home&&m.away){
+      const loser=m.home===res.qualifier?m.away:m.home;
+      const third=MATCHES.find(x=>x.id==="3RD_01");
+      if(third){
+        if(m.id==="SF_01") third.home=loser;
+        if(m.id==="SF_02") third.away=loser;
+      }
     }
   });
 }
