@@ -410,12 +410,39 @@ function scoreQual(gq,aq){
   if(!gq||gq==="") return 0;
   return gq===aq?2:0;
 }
-function scorePodio(gp,ap,pos){
-  // pontuação definida depois — por ora 10/5/3
+function scorePodio(gp, ap, pos, allActual){
+  // allActual = {champion, runner, third} — resultado real completo do pódio
+  // Regras: 3 na ordem = 20pts | 2 na ordem = 15pts | 1 na ordem = 10pts | fora da ordem = 3pts por acerto
   if(!ap||ap==="") return null;
   if(!gp||gp==="") return 0;
-  const pts={champion:20,runner:15,third:10};
-  return gp===ap?pts[pos]:0;
+  // Acertou na posição correta → pontuação por posição (calculada no total, aqui retorna marcador)
+  if(gp===ap) return "exact";
+  // Acertou fora da ordem → 3pts se o time aparece em qualquer posição do pódio real
+  if(allActual){
+    const inPodio=Object.values(allActual).includes(gp);
+    if(inPodio) return 3;
+  }
+  return 0;
+}
+
+function calcPodioTotal(pGuesses, allActual){
+  // Calcula pontuação total do pódio para um participante
+  if(!allActual||!Object.values(allActual).some(v=>v)) return null;
+  const keys=["champion","runner","third"];
+  const exactPts={champion:20,runner:15,third:10};
+  let exactCount=0;
+  let outOfOrderPts=0;
+  keys.forEach(k=>{
+    const r=scorePodio(pGuesses?.[k], allActual[k], k, allActual);
+    if(r==="exact") exactCount++;
+    else if(r===3) outOfOrderPts+=3;
+  });
+  // Pontuação por exatos na ordem
+  let exactTotal=0;
+  if(exactCount===3) exactTotal=20;
+  else if(exactCount===2) exactTotal=15;
+  else if(exactCount===1) exactTotal=10;
+  return exactTotal + outOfOrderPts;
 }
 
 // ── API ───────────────────────────────────────────────────────────────────────
@@ -714,10 +741,8 @@ function renderRanking(){
       const qs=scoreQual(p.guesses?.[m.id]?.qualifier,S.results[m.id]?.qualifier);
       if(qs!==null){pts+=qs;qualPts+=qs;}
     });
-    PODIO_ITEMS.forEach(({key})=>{
-      const sc=scorePodio(p.podio?.[key],ap[key],key);
-      if(sc!==null){pts+=sc;podioPts+=sc;}
-    });
+    const podioTotal=calcPodioTotal(p.podio, ap);
+    if(podioTotal!==null){pts+=podioTotal;podioPts+=podioTotal;}
     return{name:p.name,pts,exact,res,partial,qualPts,podioPts};
   }).sort((a,b)=>b.pts-a.pts||b.exact-a.exact);
 
