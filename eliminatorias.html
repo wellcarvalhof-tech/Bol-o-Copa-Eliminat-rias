@@ -699,19 +699,26 @@ function renderPodio(){
   document.getElementById("podio-info").classList.toggle("hidden",lk);
   document.getElementById("podio-save-wrap").classList.toggle("hidden",lk);
   const ap=S.results.__podio||{};
-  document.getElementById("podio-list").innerHTML=PODIO_ITEMS.map(({key,label,pts})=>{
+  // Calcula total do pódio para mostrar no card
+  const myPodioTotal=calcPodioTotal(S.podio, ap);
+  document.getElementById("podio-list").innerHTML=PODIO_ITEMS.map(({key,label})=>{
     const gv=S.podio[key]||"";
     const av=ap[key]||"";
-    const sc=av?scorePodio(gv,av,key):null;
     const podioResult=getPodioTeams(key);
     const availTeams=Array.isArray(podioResult)?podioResult:podioResult.teams;
     const eliminated=podioResult.eliminated||new Set();
     const opts=availTeams.map(t=>{
       const isOut=eliminated.has(t)&&gv!==t;
-      const label=isOut?`${FLAGS[t]||""} ${t} ✗`:`${FLAGS[t]||""} ${t}`;
-      return `<option value="${t}" ${gv===t?"selected":""} ${isOut?'style="color:#888"':""}>${label}</option>`;
+      const lbl=isOut?`${FLAGS[t]||""} ${t} ✗`:`${FLAGS[t]||""} ${t}`;
+      return `<option value="${t}" ${gv===t?"selected":""} ${isOut?'style="color:#888"':""}>${lbl}</option>`;
     }).join("");
-    const badge=sc!==null?`<span class="pts-badge ${sc>0?"pts-5":"pts-0"}">${sc>0?"🎯":"❌"} ${sc}pts</span>`:"";
+    // Badge por posição individual
+    let badge="";
+    if(av){
+      if(gv===av) badge=`<span class="pts-badge pts-5">🎯 Na posição certa!</span>`;
+      else if(gv&&Object.values(ap).includes(gv)) badge=`<span class="pts-badge pts-1">〽️ Fora da ordem (+3pts)</span>`;
+      else if(gv) badge=`<span class="pts-badge pts-0">❌ Não está no pódio</span>`;
+    }
     return`<div class="podio-card">
       <h3>${label}</h3>
       <select class="podio-sel" ${lk?"disabled":""} onchange="S.podio['${key}']=this.value">
@@ -719,7 +726,7 @@ function renderPodio(){
       </select>
       ${av?`<div class="podio-result">${badge} Real: ${FLAGS[av]||""} ${av}</div>`:""}
     </div>`;
-  }).join("");
+  }).join("")+(myPodioTotal!==null?`<div style="background:var(--surf);border:1px solid var(--gold-dim);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span style="font-size:13px;color:var(--dim)">Total pódio</span><span class="pts-badge pts-5" style="font-size:16px">${myPodioTotal} pts</span></div>`:"");
 }
 async function savePodio(){
   if(!Object.values(S.podio).some(v=>v)){toast("Selecione ao menos um.","err");return;}
