@@ -811,13 +811,20 @@ function viewP(name){
   // pódio
   const ap=S.results.__podio||{};
   html+=`<div class="phase-sep">🥇 Pódio ${podioLocked()?"🔒":"🟢"}</div>`;
-  if(!podioLocked()){html+=`<div class="mrow" style="color:var(--dim);font-style:italic">🔒 Visível após 28/Jun 13h</div>`;}
+  if(!podioLocked()){html+=`<div class="mrow" style="color:var(--dim);font-style:italic">🔒 Visível após 4/Jul 14h</div>`;}
   else{
+    const podioTot=calcPodioTotal(p.podio, ap);
     PODIO_ITEMS.forEach(({key,label})=>{
       const gv=p.podio?.[key]||"—",av=ap[key]||"";
-      const sc=av?scorePodio(p.podio?.[key],av,key):null;
-      html+=`<div class="mrow"><span style="color:var(--dim)">${label}</span><div style="text-align:right"><span style="color:var(--text)">${FLAGS[gv]||""} ${gv}</span>${sc!==null?`<span class="pts-badge ${sc>0?"pts-5":"pts-0"}" style="margin-left:6px">${sc>0?"🎯":"❌"} ${sc}pts</span>`:""}</div></div>`;
+      let badge="";
+      if(av&&gv!=="—"){
+        if(gv===av) badge=`<span class="pts-badge pts-5" style="margin-left:6px">🎯</span>`;
+        else if(Object.values(ap).includes(gv)) badge=`<span class="pts-badge pts-1" style="margin-left:6px">〽️ +3</span>`;
+        else badge=`<span class="pts-badge pts-0" style="margin-left:6px">❌</span>`;
+      }
+      html+=`<div class="mrow"><span style="color:var(--dim)">${label}</span><div style="text-align:right"><span style="color:var(--text)">${FLAGS[gv]||""} ${gv}</span>${badge}</div></div>`;
     });
+    if(podioTot!==null) html+=`<div class="mrow"><strong style="color:var(--text)">Total pódio</strong><span class="pts-badge pts-5">${podioTot} pts</span></div>`;
   }
   document.getElementById("modal-body").innerHTML=html;
   document.getElementById("modal").classList.remove("hidden");
